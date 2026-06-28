@@ -1,0 +1,22 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+
+  <div style="width:100%">
+    <f:entry title="Principal ID" field="principalId">
+      <f:textbox autoCompleteField="principalId" placeholder="userId or groupId"/>
+    </f:entry>
+
+    <!--    <j:if test="${instance != null}">-->
+    <!--      <div style="color:#666;">-->
+    <!--        Name: ${instance.displayName}-->
+    <!--      </div>-->
+    <!--    </j:if>-->
+
+    <f:entry>
+      <div align="right">
+        <f:repeatableDeleteButton value="Delete User/Group"/>
+      </div>
+    </f:entry>
+  </div>
+
+</j:jelly>

@@ -1,0 +1,17 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+
+  <f:entry title="Allowed Root Paths" field="allowedRoots" description="One path per line.">
+    <f:textarea/>
+  </f:entry>
+
+  <f:entry title="Authorizations" description="Configure authorized users and their permissions for these paths. If left unconfigured, the Jenkins global permission configuration will be used.">
+    <f:repeatableProperty field="authorizations" header="Permission Rule" add="Add Permission Rule"/>
+  </f:entry>
+
+  <f:entry>
+    <div align="right">
+      <f:repeatableDeleteButton value="Delete Path Rule"/>
+    </div>
+  </f:entry>
+</j:jelly>

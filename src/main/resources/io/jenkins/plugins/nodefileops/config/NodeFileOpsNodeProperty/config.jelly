@@ -1,0 +1,23 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+  <!--  <st:adjunct includes="io.jenkins.plugins.nodefileops.ui.autocomplete-fix"/>-->
+
+  <f:entry title="${%Enable Node File Ops}" field="enabled">
+    <f:checkbox/>
+  </f:entry>
+
+  <f:entry title="${%Path Authorizations}" description="${%Define which paths can be accessed and by whom}">
+    <f:repeatableProperty field="authorizationEntries"
+                          header="${%Path Rule}"
+                          add="${%Add New Path Rule}"/>
+  </f:entry>
+
+  <style>
+    .repeated-chunk {
+      border: 1px dashed #ccc;
+      padding: 10px;
+      margin-bottom: 10px;
+      background-color: rgba(0,0,0,0.02);
+    }
+  </style>
+</j:jelly>
