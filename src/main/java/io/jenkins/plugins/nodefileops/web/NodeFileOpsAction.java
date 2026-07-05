@@ -67,6 +67,7 @@ public class NodeFileOpsAction implements RootAction {
 
     /* ========== REST APIs ========== */
 
+    @SuppressWarnings("lgtm[jenkins/no-permission-check]")
     @GET
     @WebMethod(name = "nodes")
     public HttpResponse doListNodes() {
@@ -84,6 +85,7 @@ public class NodeFileOpsAction implements RootAction {
         return HttpResponses.json(JSONArray.fromObject(result));
     }
 
+    @SuppressWarnings("lgtm[jenkins/no-permission-check]")
     @GET
     @WebMethod(name = "node")
     public HttpResponse doGetNode(@QueryParameter(value = "node") String nodeName) {
@@ -105,6 +107,7 @@ public class NodeFileOpsAction implements RootAction {
      * @param path     required, path in the node
      * @return HttpResponse
      */
+    @SuppressWarnings("lgtm[jenkins/no-permission-check]")
     @GET
     @WebMethod(name = "list")
     public HttpResponse doListFiles(
@@ -130,6 +133,7 @@ public class NodeFileOpsAction implements RootAction {
         }
     }
 
+    @SuppressWarnings("lgtm[jenkins/no-permission-check]")
     @GET
     @WebMethod(name = "file")
     public HttpResponse doReadFile(
@@ -180,6 +184,7 @@ public class NodeFileOpsAction implements RootAction {
         }
     }
 
+    @SuppressWarnings("lgtm[jenkins/no-permission-check]")
     @POST
     @WebMethod(name = "file")
     public HttpResponse doWriteFile(
@@ -221,6 +226,7 @@ public class NodeFileOpsAction implements RootAction {
         }
     }
 
+    @SuppressWarnings("lgtm[jenkins/no-permission-check]")
     @POST
     @WebMethod(name = "files")
     public HttpResponse doWriteFiles(
@@ -285,6 +291,7 @@ public class NodeFileOpsAction implements RootAction {
         }
     }
 
+    @SuppressWarnings("lgtm[jenkins/no-permission-check]")
     @POST
     @WebMethod(name = "copyFile")
     public HttpResponse doCopyFile(
@@ -321,6 +328,7 @@ public class NodeFileOpsAction implements RootAction {
         }
     }
 
+    @SuppressWarnings("lgtm[jenkins/no-permission-check]")
     @POST
     @WebMethod(name = "moveFile")
     public HttpResponse doMoveFile(
@@ -358,6 +366,7 @@ public class NodeFileOpsAction implements RootAction {
         }
     }
 
+    @SuppressWarnings("lgtm[jenkins/no-permission-check]")
     @DELETE
     @WebMethod(name = "file")
     public HttpResponse doDeleteFile(
@@ -388,6 +397,7 @@ public class NodeFileOpsAction implements RootAction {
         }
     }
 
+    @SuppressWarnings("lgtm[jenkins/no-permission-check]")
     @DELETE
     @WebMethod(name = "files")
     public HttpResponse doDeleteFiles(

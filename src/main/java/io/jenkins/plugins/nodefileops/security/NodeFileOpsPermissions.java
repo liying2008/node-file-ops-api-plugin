@@ -4,10 +4,13 @@ import hudson.security.Permission;
 import hudson.security.PermissionGroup;
 import hudson.security.PermissionScope;
 import jenkins.model.Jenkins;
+import org.kohsuke.accmod.Restricted;
+import org.kohsuke.accmod.restrictions.NoExternalUse;
 
 import java.util.EnumSet;
 import java.util.Set;
 
+@Restricted(NoExternalUse.class)
 public final class NodeFileOpsPermissions {
 
     public static final PermissionGroup GROUP = new PermissionGroup(

@@ -29,6 +29,7 @@ public final class PrincipalUtils {
         }
 
         // 2. Check group (role) match
+        // TBD : Make sure this is correct ?
         return auth.getAuthorities().stream()
             .anyMatch(authority -> principalIds.contains(authority.getAuthority()));
     }

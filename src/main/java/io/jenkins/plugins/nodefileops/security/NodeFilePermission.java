@@ -1,7 +1,10 @@
 package io.jenkins.plugins.nodefileops.security;
 
 import hudson.security.Permission;
+import org.kohsuke.accmod.Restricted;
+import org.kohsuke.accmod.restrictions.NoExternalUse;
 
+@Restricted(NoExternalUse.class)
 public enum NodeFilePermission {
     LIST("List"),
     READ_FILE("ReadFile"),

@@ -9,10 +9,13 @@ import io.jenkins.plugins.nodefileops.config.PrincipalAuthorization;
 import io.jenkins.plugins.nodefileops.util.PathUtils;
 import io.jenkins.plugins.nodefileops.util.PrincipalUtils;
 import jenkins.model.Jenkins;
+import org.kohsuke.accmod.Restricted;
+import org.kohsuke.accmod.restrictions.NoExternalUse;
 import org.springframework.security.core.Authentication;
 
 import java.util.List;
 
+@Restricted(NoExternalUse.class)
 public class NodeFileOpsACL extends ACL {
     private final NodeFileOpsNodeProperty property;
     private final String path;

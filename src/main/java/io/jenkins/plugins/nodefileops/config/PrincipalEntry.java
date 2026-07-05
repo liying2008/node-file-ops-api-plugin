@@ -8,8 +8,12 @@ import hudson.model.User;
 import hudson.util.FormValidation;
 import jenkins.model.Jenkins;
 import org.apache.commons.lang.StringUtils;
+import org.kohsuke.accmod.Restricted;
+import org.kohsuke.accmod.restrictions.DoNotUse;
 import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.QueryParameter;
+
+import java.util.Collection;
 
 /**
  * Represents a single user or group entry in the list
@@ -60,6 +64,7 @@ public class PrincipalEntry extends AbstractDescribableImpl<PrincipalEntry> {
         }
 
         // Auto-completion (hints during input)
+        @Restricted(DoNotUse.class)
         public AutoCompletionCandidates doAutoCompletePrincipalId(@QueryParameter String value) {
             AutoCompletionCandidates c = new AutoCompletionCandidates();
             if (value == null) return c;
@@ -75,7 +80,11 @@ public class PrincipalEntry extends AbstractDescribableImpl<PrincipalEntry> {
             // Auto-complete groups
             try {
                 for (String g : Jenkins.get().getAuthorizationStrategy().getGroups()) {
-                    if (g.toLowerCase().contains(v)) c.add(g);
+                    if (g.toLowerCase().contains(v)) {
+                        if (!c.getValues().contains(g)) {
+                            c.add(g);
+                        }
+                    }
                 }
             } catch (Exception ignore) {
                 // no op
@@ -86,6 +95,7 @@ public class PrincipalEntry extends AbstractDescribableImpl<PrincipalEntry> {
 
         // Validation and instant feedback
         // When user finishes input and moves focus away, the message returned will be displayed below the input field
+        @Restricted(DoNotUse.class)
         public FormValidation doCheckPrincipalId(@QueryParameter String value) {
             if (StringUtils.isBlank(value)) return FormValidation.error("Required");
 
@@ -95,14 +105,17 @@ public class PrincipalEntry extends AbstractDescribableImpl<PrincipalEntry> {
             }
 
             try {
-                if (Jenkins.get().getAuthorizationStrategy().getGroups().contains(value)) {
-                    return FormValidation.ok("Group found");
+                Collection<String> groups = Jenkins.get().getAuthorizationStrategy().getGroups();
+                for (String group : groups) {
+                    if (group.equals(value)) {
+                        return FormValidation.ok("Group found: " + group);
+                    }
                 }
             } catch (Exception ignore) {
                 // no op
             }
 
-            return FormValidation.warning("User or Group not found in local records (might still be valid in external LDAP).");
+            return FormValidation.warning("User or Group not found in local records.");
         }
     }
 }
